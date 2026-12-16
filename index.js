@@ -6,6 +6,10 @@ app.get('/', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'Hello from Express CI/CD!' }); 
 }); 
 
+app.get('/health' , (req, rea) =>{
+  res.status(200).json({ healthy:true, timestamp: new Date().toISOString() });
+});
+
 if (require.main === module) { 
   app.listen(PORT, () => console.log(`Server running on port ${PORT}`)); 
 } 
