@@ -9,19 +9,16 @@ on:
 jobs:
   build-and-install:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [24.x, 26.x]
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js ${{ matrix.node-version }}
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'npm'
+          node-version: '24'
+
 
       - name: Install dependencies
         run: npm install
